@@ -1,0 +1,41 @@
+.kelauspalkki {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  border-top: 1px solid var(--color-base-300, #ccc);
+  background: var(--color-base-100, #fff);
+}
+.kelauspalkki.kelaus-varoitus {
+  border-top-color: var(--color-warning, #f0ad4e);
+  background: color-mix(in oklab, var(--color-warning, #f0ad4e) 18%, var(--color-base-100, #fff));
+}
+.kelauspalkki[hidden],
+.kelausnapit[hidden] {
+  display: none;
+}
+.kelausteksti {
+  min-width: 0;
+  flex: 1 1 12rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.kelausnapit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.kelaus-kohde {
+  outline: 3px solid var(--color-primary, #3b82f6);
+  outline-offset: 1px;
+  animation: kelaus-vilkku 1.1s ease-in-out infinite;
+}
+.kelaus-vanha {
+  outline: 3px dashed var(--color-warning, #f0ad4e);
+  outline-offset: 1px;
+}
+@keyframes kelaus-vilkku {
+  50% { outline-color: transparent; }
+}

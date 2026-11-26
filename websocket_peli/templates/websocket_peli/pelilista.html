@@ -1,0 +1,28 @@
+{% load i18n %}
+<!doctype html>
+<html lang="{{ LANGUAGE_CODE|default:'fi' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% trans "Pelit" %}</title>
+</head>
+<body>
+  <h1>{% trans "Pelit" %}</h1>
+  {% if not ryhmat %}
+    <p>{% trans "Ei tallennettuja pelejä." %}</p>
+  {% endif %}
+  {% for ryhma in ryhmat %}
+    <section>
+      <h2>{{ ryhma.otsikko }}</h2>
+      <ul>
+        {% for peli in ryhma.pelit %}
+          <li>
+            <span>{{ peli.otsikko }}</span>
+            {% if peli.paattynyt %}<span>{% trans "Päättynyt" %}</span>{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endfor %}
+</body>
+</html>

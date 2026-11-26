@@ -1,0 +1,3 @@
+recursive-include websocket_peli/static *
+recursive-include websocket_peli/templates *
+prune tests
